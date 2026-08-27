@@ -1,0 +1,143 @@
+# ==============================================================================
+# Dify Workflow DSL - Knowledge Base Retrieval Test Workflow
+# ==============================================================================
+
+version: "0.1.5"
+kind: "app"
+app:
+  name: "Research Intelligence Retrieval Test"
+  icon: "🔍"
+  icon_background: "#E0EAFF"
+  mode: "workflow"
+  use_icon_as_answer_icon: false
+  description: "Test semantic search & knowledge retrieval from Dify Knowledge Base"
+
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions: []
+      allowed_file_types: []
+      allowed_file_upload_methods: []
+      enabled: false
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+          - local_file
+          - remote_url
+      number_limits: 3
+    opening_statement: ""
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ""
+      voice: ""
+
+  graph:
+    nodes:
+      - id: "start"
+        type: "custom"
+        data:
+          title: "Start"
+          type: "start"
+          desc: "Entry point receiving user search query"
+          variables:
+            - label: "Query"
+              variable: "query"
+              type: "paragraph"
+              required: true
+              max_length: 500
+              options: []
+          selected: false
+        position:
+          x: 80
+          y: 280
+        positionAbsolute:
+          x: 80
+          y: 280
+        sourcePosition: "right"
+        targetPosition: "left"
+
+      - id: "knowledge_retrieval"
+        type: "custom"
+        data:
+          title: "Knowledge Retrieval"
+          type: "knowledge-retrieval"
+          desc: "Retrieves semantically relevant segments and relevance scores from Dify dataset"
+          dataset_ids: []
+          query_variable_selector:
+            - "start"
+            - "query"
+          retrieval_mode: "multiple"
+          multiple_retrieval_config:
+            top_k: 5
+            score_threshold: 0.5
+            reranking_enable: false
+          selected: false
+        position:
+          x: 380
+          y: 280
+        positionAbsolute:
+          x: 380
+          y: 280
+        sourcePosition: "right"
+        targetPosition: "left"
+
+      - id: "end"
+        type: "custom"
+        data:
+          title: "End"
+          type: "end"
+          desc: "Outputs retrieved knowledge chunks with similarity scores"
+          outputs:
+            - variable: "retrieved_segments"
+              value_selector:
+                - "knowledge_retrieval"
+                - "result"
+          selected: false
+        position:
+          x: 680
+          y: 280
+        positionAbsolute:
+          x: 680
+          y: 280
+        sourcePosition: "right"
+        targetPosition: "left"
+
+    edges:
+      - id: "start-to-retrieval"
+        source: "start"
+        target: "knowledge_retrieval"
+        sourceHandle: "source"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          isInIteration: false
+          sourceType: "start"
+          targetType: "knowledge-retrieval"
+
+      - id: "retrieval-to-end"
+        source: "knowledge_retrieval"
+        target: "end"
+        sourceHandle: "source"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          isInIteration: false
+          sourceType: "knowledge-retrieval"
+          targetType: "end"
+
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1

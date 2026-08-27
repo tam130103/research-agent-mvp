@@ -1,0 +1,20 @@
+name = "research-intelligence-api"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ENVIRONMENT = "development"
+# Public vars (non-secret). Secrets go via `wrangler secret put`:
+#   wrangler secret put DIFY_API_KEY
+#   wrangler secret put DIFY_DATASET_ID
+#   wrangler secret put WORKER_AUTH_SECRET
+#   wrangler secret put DATABASE_URL
+# See apps/api/.dev.vars.example for local dev values.
+
+# Hyperdrive Binding for Production Postgres acceleration
+# In local dev (wrangler dev), Wrangler emulates Hyperdrive using localConnectionString
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "PLACEHOLDER_HYPERDRIVE_ID"
+localConnectionString = "postgresql://postgres:postgres@localhost:5432/research_agent"

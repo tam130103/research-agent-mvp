@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1787733577505,
+      "tag": "0000_curvy_grandmaster",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1787733600000,
+      "tag": "0001_enable_pgvector_and_hnsw",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1787735831300,
+      "tag": "0002_tiresome_lyja",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Local development variables for Cloudflare Worker (wrangler dev)
+# Copy to apps/api/.dev.vars (gitignored). For production, use `wrangler secret put <KEY>` instead.
+ENVIRONMENT="development"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/research_agent"
+WORKER_AUTH_SECRET="dev-worker-auth-secret-change-in-production-min-32-chars"
+AGENT_SSE_SECRET="dev-agent-sse-secret-change-in-production-min-32-chars"
+APP_ORIGIN="http://localhost:3000"
+AGENT_ORIGIN="http://localhost:3001"
+# Dify Knowledge Base (same keys as apps/agent .env)
+DIFY_BASE_URL="https://api.dify.ai/v1"
+DIFY_API_KEY="dataset-REPLACE_WITH_NEW_KEY"
+DIFY_DATASET_ID="REPLACE_WITH_DATASET_ID"
+REDIS_URL="https://your-database.upstash.io"
+REDIS_TOKEN="REPLACE_WITH_NEW_UPSTASH_TOKEN"
